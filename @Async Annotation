@@ -1,0 +1,42 @@
+*@Async Annotation –
+@Async runs methods in a separate thread.
+
+Benefits:
+Non-blocking execution
+Faster response time
+Better performance
+
+Enable Async-
+
+@SpringBootApplication
+@EnableAsync
+public class DemoApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(DemoApplication.class, args);
+    }
+}
+
+Async Method-
+@Service
+public class NotificationService {
+
+    @Async
+    public void sendEmail() throws InterruptedException {
+        Thread.sleep(3000);
+        System.out.println("Email sent asynchronously: " + Thread.currentThread().getName());
+    }
+}
+
+Calling Async Method-
+@RestController
+public class TestController {
+
+    @Autowired
+    private NotificationService service;
+
+    @GetMapping("/send")
+    public String send() {
+        service.sendEmail();
+        return "Request processed";
+    }
+}

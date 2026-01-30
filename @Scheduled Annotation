@@ -1,0 +1,27 @@
+@Scheduled Annotation –
+@Scheduled runs a method automatically at fixed intervals or specific times.
+
+Common attributes:
+fixedRate → Runs repeatedly with a fixed interval (start time based)
+fixedDelay → Runs after previous execution completes
+cron → Advanced time-based scheduling
+
+*Enable Scheduling
+
+@SpringBootApplication
+@EnableScheduling
+public class DemoApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(DemoApplication.class, args);
+    }
+}
+
+*Scheduled Job
+@Component
+public class SchedulerTask {
+
+    @Scheduled(fixedRate = 5000)
+    public void runTask() {
+        System.out.println("Task running every 5 seconds...");
+    }
+}
